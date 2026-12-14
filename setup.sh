@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Yuyin home server — one-command setup (macOS, or Linux with systemd).
-# 余音家里这一端：一条命令装好。
+# 听音Sound home server — one-command setup (macOS, or Linux with systemd).
+# 听音Sound家里这一端：一条命令装好。
 #
 #   ./setup.sh            interactive / 一问一答
 #   ./setup.sh --yes      accept defaults (AI off, Chinese/English from your system language)
@@ -76,7 +76,7 @@ else
   pick="$(ask "Choose 1-4" 1)"
   umask 077
   {
-    echo "# Yuyin server settings — written by setup.sh. Keep this file private (it is git-ignored)."
+    echo "# 听音Sound server settings — written by setup.sh. Keep this file private (it is git-ignored)."
     echo "YUYIN_LANG=$lang"
     echo "YUYIN_DATA=$data"
     echo "YUYIN_PORT=$port"
@@ -110,7 +110,7 @@ if [ ! -f "$YUYIN_DATA/admin_password" ]; then
 fi
 
 say "5/6  Background services / 后台服务"
-if [ "$(ask "Start Yuyin now and on every login? (Y/n)" Y)" != "n" ]; then
+if [ "$(ask "Start 听音Sound now and on every login? (Y/n)" Y)" != "n" ]; then
   if [ "$OS" = Darwin ]; then
     LA="$HOME/Library/LaunchAgents"; mkdir -p "$LA" "$YUYIN_DATA/logs"
     for svc in asr server; do
@@ -139,7 +139,7 @@ EOF
       script="$ROOT/$( [ $svc = asr ] && echo asr/server.py || echo server/yuyin_server.py )"
       cat > "$UD/yuyin-$svc.service" <<EOF
 [Unit]
-Description=Yuyin $svc
+Description=听音Sound $svc
 [Service]
 WorkingDirectory=$ROOT
 ExecStart=$PY -u $script

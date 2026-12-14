@@ -1,4 +1,4 @@
-name: Yuyin
+name: TingyinSound
 options:
   bundleIdPrefix: com.example
   developmentLanguage: zh-Hans
@@ -10,14 +10,14 @@ configFiles:
   Debug: Config.xcconfig
   Release: Config.xcconfig
 targets:
-  Yuyin:
+  TingyinSound:
     type: application
     platform: iOS
-    sources: [Yuyin]
+    sources: [TingyinSound]
     info:
-      path: Yuyin/Info.plist
+      path: TingyinSound/Info.plist
       properties:
-        CFBundleDisplayName: 余音
+        CFBundleDisplayName: 听音Sound
         CFBundleShortVersionString: "0.17.1"
         CFBundleVersion: "41"
         UILaunchScreen: {}
@@ -34,8 +34,8 @@ targets:
         NSBluetoothAlwaysUsageDescription: 用来连接吊坠，接收它发来的声音。
         NSLocalNetworkUsageDescription: 用来把声音传给家里的电脑。
         NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
-        YuyinURL: $(YUYIN_URL)
-        YuyinToken: $(YUYIN_TOKEN)
+        TingyinSoundURL: $(YUYIN_URL)
+        TingyinSoundToken: $(YUYIN_TOKEN)
     settings:
       base:
         DEVELOPMENT_TEAM: $(YUYIN_TEAM)
@@ -45,5 +45,5 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ENABLE_USER_SCRIPT_SANDBOXING: NO
         SWIFT_EMIT_LOC_STRINGS: YES
-        CODE_SIGN_ENTITLEMENTS: $(YUYIN_ENTITLEMENTS)   # Yuyin.entitlements (HealthKit) or Yuyin-NoHealth.entitlements, set by configure.sh
+        CODE_SIGN_ENTITLEMENTS: $(YUYIN_ENTITLEMENTS)   # TingyinSound.entitlements (HealthKit) or TingyinSound-NoHealth.entitlements, set by configure.sh
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES

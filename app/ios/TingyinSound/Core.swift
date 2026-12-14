@@ -7,7 +7,7 @@ enum Config {
     private static func plist(_ k: String) -> String { (Bundle.main.object(forInfoDictionaryKey: k) as? String) ?? "" }
     /// 0.1 版只有一个地址：升级上来时拿它当地址表的第一项。
     static var legacyURL: String {
-        UserDefaults.standard.string(forKey: "serverURL") ?? plist("YuyinURL")
+        UserDefaults.standard.string(forKey: "serverURL") ?? plist("TingyinSoundURL")
     }
     private static let tokenBox = Atomic<String?>(nil)
     /// 钥匙在钥匙串里。0.1 版放在偏好设置或安装包里的，第一次读到时搬进钥匙串。
@@ -16,7 +16,7 @@ enum Config {
             if let t = tokenBox.value { return t }
             var t = Keychain.get("token") ?? ""
             if t.isEmpty {
-                t = UserDefaults.standard.string(forKey: "token") ?? plist("YuyinToken")
+                t = UserDefaults.standard.string(forKey: "token") ?? plist("TingyinSoundToken")
                 if !t.isEmpty { Keychain.set("token", t); UserDefaults.standard.removeObject(forKey: "token") }
             }
             tokenBox.value = t
@@ -50,7 +50,7 @@ enum Config {
 private let osLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "yuyin", category: "app")
 func log(_ s: String) {
     let f = DateFormatter(); f.dateFormat = "HH:mm:ss.SSS"
-    print("[余音 \(f.string(from: Date()))] \(s)")
+    print("[听音Sound \(f.string(from: Date()))] \(s)")
     osLog.notice("\(s, privacy: .public)")
 }
 

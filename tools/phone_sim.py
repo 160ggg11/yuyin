@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pretend to be the phone: cut audio into 10-second Opus packets exactly like the app, upload them, then read the transcript back.
-在电脑上假装是手机：把声音切成 10 秒一包，按 App 的格式传给余音服务，再把转出来的字读回来。
+在电脑上假装是手机：把声音切成 10 秒一包，按 App 的格式传给听音Sound服务，再把转出来的字读回来。
 
   phone_sim.py --wav some.wav        upload a recording as if the pendant had heard it
   phone_sim.py --ble [--seconds 60]  stream from a real pendant over Bluetooth (needs `pip install bleak`)

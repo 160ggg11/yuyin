@@ -1,17 +1,10 @@
-# 余音 Yuyin
+# 听音Sound
 
 **自己托管的 AI 记忆吊坠：你的声音不出家门。**
 
 [English](README.md)
 
-<p align="center">
-  <img src="docs/media/demo-zh.gif" width="240" alt="余音 iPhone App：设备、今日、总结、设置四栏">
-  <img src="docs/media/zh-today.jpg" width="240" alt="今日：叙事时间流，带一句原话、做得好和可改进">
-  <img src="docs/media/zh-summary.jpg" width="240" alt="总结：最多三条洞察，灵感不收藏就清走">
-</p>
-<p align="center"><sub>App 自带的演示数据。人和事都是编的，不是真实录音。</sub></p>
-
-余音把一个小小的开源硬件吊坠变成全天的个人记录器：吊坠听，iPhone 把声音转给**你自己的电脑**，电脑在本地转成文字、认出哪句是你说的，再（可选）请 AI 把这一天整理成几句话——做了什么、哪里压力大、哪里做得好、你随口说出的想法。
+听音Sound把一个小小的开源硬件吊坠变成全天的个人记录器：吊坠听，iPhone 把声音转给**你自己的电脑**，电脑在本地转成文字、认出哪句是你说的，再（可选）请 AI 把这一天整理成几句话——做了什么、哪里压力大、哪里做得好、你随口说出的想法。
 
 - **本地优先**：转写、认人、声音分类都在你的 Mac / Linux 上跑（Qwen3-ASR + SenseVoice，基于 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)），不用任何云账号。
 - **AI 可选、自己选**：不用；用自己的 Claude API key；用本机已登录的 Claude Code；或任何 OpenAI 兼容接口（包括本机 Ollama，完全离线）。
@@ -38,7 +31,7 @@
 **1. 家里的电脑**（一条命令，约 10 分钟，第一次下载约 1.3 GB 模型）
 
 ```sh
-git clone https://github.com/leemingynng-create/yuyin && cd yuyin
+git clone https://github.com/160ggg11/yuyin && cd yuyin
 ./setup.sh
 ```
 
@@ -52,7 +45,7 @@ git clone https://github.com/leemingynng-create/yuyin && cd yuyin
 cd app/ios && ./configure.sh     # 自动找到你的开发者团队，写好私人配置，打开 Xcode
 ```
 
-在 Xcode 顶上选你的 iPhone，按 ▶。然后用 iPhone 相机扫第 1 步的二维码 →「在余音中打开」，完成。
+在 Xcode 顶上选你的 iPhone，按 ▶。然后用 iPhone 相机扫第 1 步的二维码 →「在听音Sound中打开」，完成。
 
 **3. 吊坠**：买或自己拼一个 Omi DevKit 1（Seeed XIAO nRF52840 Sense + 小锂电池 + 外壳），刷 `firmware/prebuilt/yuyin-1.0.4-yy3.uf2`。看 [hardware/](hardware/README.md) 和 [firmware/](firmware/README.md)。打开 App 会自动找到吊坠，iOS 弹一次配对框。
 
@@ -81,7 +74,7 @@ cd app/ios && ./configure.sh     # 自动找到你的开发者团队，写好私
 - 声音、文字、位置、心率都在你的数据文件夹（默认 `~/yuyin-data`，权限 700）。原始声音默认留 30 天后删除（设置 → 原始声音留多久）。
 - 每个接口都要这台手机自己的钥匙（一次性配对码换取，可以作废）。数据后台的密码只存加盐的 scrypt 哈希。
 - 密钥只放在不进仓库的文件里：`server/.env`、`app/ios/Config.xcconfig`、数据文件夹。
-- **录别人说话，在你所在的地方可能需要对方同意。** 请负责任地使用；余音是为记住你自己的一天做的。
+- **录别人说话，在你所在的地方可能需要对方同意。** 请负责任地使用；听音Sound是为记住你自己的一天做的。
 
 发现安全问题请看 [SECURITY.md](SECURITY.md)。
 

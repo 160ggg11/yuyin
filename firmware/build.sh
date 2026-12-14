@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Yuyin pendant firmware from source (optional — prebuilt/ already has the files to flash).
+# Build the 听音Sound pendant firmware from source (optional — prebuilt/ already has the files to flash).
 # = Omi "Friend" firmware v1.0.4 (BasedHardware/omi, tag Friend_v1.0.4, firmware/firmware_v1.0) + yuyin-on-friend-1.0.4.patch
 #
 #   ./build.sh          first run downloads Zephyr SDK 0.16.8 + nRF Connect SDK v2.7.0 (~3 GB) into $FW_HOME

@@ -4,7 +4,7 @@
 server/.env
 app/ios/Config.xcconfig
 app/ios/*.xcodeproj/
-app/ios/Yuyin/Info.plist
+app/ios/TingyinSound/Info.plist
 DerivedData/
 build/
 # runtime data and downloaded models

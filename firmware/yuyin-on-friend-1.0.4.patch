@@ -32,7 +32,7 @@ index 6ee4a23..6867c19 100644
  CONFIG_BT=y
  CONFIG_BT_PERIPHERAL=y
 -CONFIG_BT_DEVICE_NAME="Friend"
-+CONFIG_BT_DEVICE_NAME="Yuyin"
++CONFIG_BT_DEVICE_NAME="听音Sound"
 +CONFIG_BT_DEVICE_NAME_DYNAMIC=y
 +CONFIG_BT_DEVICE_NAME_MAX=16
  CONFIG_BT_MAX_CONN=1
@@ -51,8 +51,8 @@ index 6ee4a23..6867c19 100644
  CONFIG_BT_DIS_PNP=n
 -CONFIG_BT_DIS_MODEL="Friend"
 -CONFIG_BT_DIS_MANUF="Based Hardware"
-+CONFIG_BT_DIS_MODEL="Yuyin Pendant D1"
-+CONFIG_BT_DIS_MANUF="Yuyin"
++CONFIG_BT_DIS_MODEL="听音Sound Pendant D1"
++CONFIG_BT_DIS_MANUF="听音Sound"
  CONFIG_BT_DIS_FW_REV=y
  CONFIG_BT_DIS_HW_REV=y
 -CONFIG_BT_DIS_FW_REV_STR="1.0.4"
@@ -69,7 +69,7 @@ index 6ee4a23..6867c19 100644
 +CONFIG_CODEC_OPUS=y
 +
 +#
-+# Yuyin: encryption + one owner + per-device name (src/yuyin.c)
++# 听音Sound: encryption + one owner + per-device name (src/yuyin.c)
 +#
 +CONFIG_BT_SMP_SC_PAIR_ONLY=y
 +CONFIG_BT_SMP_APP_PAIRING_ACCEPT=y
@@ -170,7 +170,7 @@ index 0000000..8babf42
 +++ b/src/yuyin.c
 @@ -0,0 +1,329 @@
 +/*
-+ * Yuyin (余音) additions to the Omi DevKit 1 firmware:
++ * 听音Sound additions to the Omi DevKit 1 firmware:
 + *
 + *  1. Encryption + owner binding
 + *     - LE Secure Connections only, bonding on. All Omi GATT characteristics
@@ -261,7 +261,7 @@ index 0000000..8babf42
 +
 +/* ---------- advertising ---------- */
 +
-+static char dev_name[CONFIG_BT_DEVICE_NAME_MAX + 1] = "Yuyin";
++static char dev_name[CONFIG_BT_DEVICE_NAME_MAX + 1] = "听音Sound";
 +static uint8_t addr_tail[3];
 +static uint8_t mfg[2 + 5];
 +
@@ -511,7 +511,7 @@ index 0000000..76197e6
 +#include <zephyr/bluetooth/conn.h>
 +#include <zephyr/bluetooth/uuid.h>
 +
-+/* Yuyin control service 5975796e-0000-4000-8000-000000000000 ("Yuyn") */
++/* 听音Sound control service 5975796e-0000-4000-8000-000000000000 ("Yuyn") */
 +#define YY_SERVICE_UUID BT_UUID_128_ENCODE(0x5975796e, 0x0000, 0x4000, 0x8000, 0x000000000000ULL)
 +#define YY_CONTROL_UUID BT_UUID_128_ENCODE(0x5975796e, 0x0001, 0x4000, 0x8000, 0x000000000000ULL)
 +

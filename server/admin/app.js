@@ -1,4 +1,4 @@
-/* 余音标注台（0.10）。原生 JS，不用构建。转出来的文字一律用 textContent 放进页面，不拼 HTML。
+/* 听音Sound标注台（0.10）。原生 JS，不用构建。转出来的文字一律用 textContent 放进页面，不拼 HTML。
    三栏：标注（一天 24 小时，拖一下就标一段）· 分析（按场景看准不准、为什么）· 总览。 */
 (() => {
   'use strict';
@@ -85,7 +85,7 @@
     const tab = (name, hash, label) => h('a', { href: hash, class: view === name ? 'on' : '' }, label);
     return [
       h('header', { class: 'top' }, h('div', { class: 'in' },
-        h('b', { class: 'brand' }, '余音', h('span', {}, '标注台')),
+        h('b', { class: 'brand' }, '听音Sound', h('span', {}, '标注台')),
         h('nav', {}, tab('day', `#/day/${state.date}`, '标注'), tab('scenes', '#/scenes', '分析'), tab('overview', '#/overview', '总览')),
         h('span', { class: 'sp' }), tools, h('button', { class: 'link', onclick: logout }, '退出'))),
       ...body,
@@ -117,7 +117,7 @@
       e.preventDefault(); btn.disabled = true; err.textContent = '';
       try { await api('/admin/login', { method: 'POST', body: { password: input.value }, login: true }); state.authed = true; render(); }
       catch (x) { err.textContent = x.message; btn.disabled = false; input.select(); }
-    } }, h('h1', {}, '余音'), h('p', { class: 'sub' }, '标注台'), input, btn, err));
+    } }, h('h1', {}, '听音Sound'), h('p', { class: 'sub' }, '标注台'), input, btn, err));
     input.focus();
   }
   async function logout() { try { await api('/admin/logout', { method: 'POST' }); } catch (_) { /* 反正要回登录页 */ } state.authed = false; render(); }

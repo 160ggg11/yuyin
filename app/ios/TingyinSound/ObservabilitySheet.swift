@@ -29,7 +29,7 @@ struct ObservabilityCard: View {
                     Image("PendantHero").resizable().scaledToFit().frame(width: 44, height: 44)
                         .background(LinearGradient(colors: [V5.accentSoft, V5.cardSoft], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 12))
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(ok ? "余音全链路正常" : "家里的电脑连不上").font(.system(size: 16, weight: .bold)).foregroundStyle(V5.ink)
+                        Text(ok ? "听音Sound全链路正常" : "家里的电脑连不上").font(.system(size: 16, weight: .bold)).foregroundStyle(V5.ink)
                         HStack(spacing: 5) {
                             Circle().fill(ok ? V5.green : V5.amber).frame(width: 6, height: 6)
                             Text((watch.state == .paired ? "DevKit 1 · Watch · " : "DevKit 1 · ") + (DemoV5.on ? "12 ms" : link.summary.0)).lineLimit(1)

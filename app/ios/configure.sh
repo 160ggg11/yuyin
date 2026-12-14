@@ -40,11 +40,11 @@ YUYIN_TEAM = $team
 YUYIN_BUNDLE_ID = $bid
 YUYIN_URL = ${url/\/\//\/\$()\/}
 YUYIN_TOKEN =
-YUYIN_ENTITLEMENTS = $( [ $HEALTH = 1 ] && echo Yuyin/Yuyin.entitlements || echo Yuyin/Yuyin-NoHealth.entitlements )
+YUYIN_ENTITLEMENTS = $( [ $HEALTH = 1 ] && echo TingyinSound/TingyinSound.entitlements || echo TingyinSound/TingyinSound-NoHealth.entitlements )
 EOF
 echo "✓ Config.xcconfig"
 xcodegen generate -q
-echo "✓ Yuyin.xcodeproj"
+echo "✓ TingyinSound.xcodeproj"
 cat <<'EOF'
 
 In Xcode / 在 Xcode 里：
@@ -53,4 +53,4 @@ In Xcode / 在 Xcode 里：
   3. First launch with a free Apple ID: iPhone Settings → General → VPN & Device Management → trust your developer profile.
   4. On the server run  .venv/bin/python server/yuyin_server.py pair  and scan the QR code with the iPhone camera.
 EOF
-open Yuyin.xcodeproj 2>/dev/null || true
+open TingyinSound.xcodeproj 2>/dev/null || true

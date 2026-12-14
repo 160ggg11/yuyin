@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct YuyinApp: App {
+struct TingyinSoundApp: App {
     @StateObject private var app = AppModel()
     init() {
         SnapTool.runIfAsked()

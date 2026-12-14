@@ -20,11 +20,11 @@ jobs:
       - name: Generate project without private settings
         run: |
           command -v xcodegen || brew install xcodegen
-          sed -e 's/com.example.yuyin/com.user160ggg11.yuyin/' -e 's/Yuyin.entitlements/Yuyin-NoHealth.entitlements/' Config.example.xcconfig > Config.xcconfig
+          sed -e 's/com.example.yuyin/com.user160ggg11.yuyin/' -e 's/TingyinSound.entitlements/TingyinSound-NoHealth.entitlements/' Config.example.xcconfig > Config.xcconfig
           # Split a long SwiftUI expression for Swift type checking in this checkout only.
           python3 - <<'PY'
           from pathlib import Path
-          path = Path("Yuyin/TodayView.swift")
+          path = Path("TingyinSound/TodayView.swift")
           src = path.read_text()
           for line in src.splitlines():
               if 'Text(String(localized: "[依据]' in line and 's.stress.map' in line:
@@ -39,14 +39,14 @@ jobs:
           xcodegen generate
       - name: Compile for physical iPhone
         run: |
-          xcodebuild -quiet -project Yuyin.xcodeproj -scheme Yuyin -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -quiet -project TingyinSound.xcodeproj -scheme TingyinSound -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/Yuyin.app Payload/
-          ditto -c -k --keepParent Payload Yuyin-unsigned.ipa
-          unzip -tq Yuyin-unsigned.ipa
+          cp -R build/Build/Products/Release-iphoneos/TingyinSound.app Payload/
+          ditto -c -k --keepParent Payload TingyinSound-unsigned.ipa
+          unzip -tq TingyinSound-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: Yuyin-unsigned
-          path: app/ios/Yuyin-unsigned.ipa
+          name: TingyinSound-unsigned
+          path: app/ios/TingyinSound-unsigned.ipa
           if-no-files-found: error
           retention-days: 7

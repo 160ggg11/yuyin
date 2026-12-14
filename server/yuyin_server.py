@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Yuyin home server: receives Opus packets from the phone → decodes → splits sentences → transcribes → stores → serves the app.
-余音的家里这一端：收手机传来的声音小包 → 解码 → 切句 → 转成文字 → 存库 → 给 App 查。
+"""听音Sound home server: receives Opus packets from the phone → decodes → splits sentences → transcribes → stores → serves the app.
+听音Sound的家里这一端：收手机传来的声音小包 → 解码 → 切句 → 转成文字 → 存库 → 给 App 查。
 
 Runs on your own computer (macOS or Linux). Transcription goes to the local `asr` service (../asr, Qwen3-ASR + SenseVoice via
 sherpa-onnx, also recognises which sentences are *you*). AI analysis is optional — see YUYIN_LLM_PROVIDER below and ../README.md.
@@ -66,8 +66,8 @@ DATA = os.path.expanduser(os.environ.get("YUYIN_DATA", "~/yuyin-data"))
 MODELS = os.path.expanduser(os.environ.get("YUYIN_MODELS", os.path.join(HERE, "..", "models")))
 LANG = os.environ.get("YUYIN_LANG", "zh").strip().lower()[:2]       # zh | en：AI 写的文字和服务端的几句提示用什么语言
 EN_TEXT = {"没连上": "wasn't connected", "暂停了": "was paused", "没电了": "ran out of battery", "离手机太远": "was too far from the phone",
-           "断开了": "disconnected", "没传回来（手机没在跑余音）": "data never arrived (Yuyin wasn't running on the phone)",
-           "手机没在跑余音": "the app wasn't running on the phone", "上午": "Morning", "午间": "Midday", "下午": "Afternoon", "晚间": "Evening",
+           "断开了": "disconnected", "没传回来（手机没在跑听音Sound）": "data never arrived (听音Sound wasn't running on the phone)",
+           "手机没在跑听音Sound": "the app wasn't running on the phone", "上午": "Morning", "午间": "Midday", "下午": "Afternoon", "晚间": "Evening",
            "今天": "Today", "昨天": "Yesterday", "吊坠、手表、手机这段都没有数据": "No data from the pendant, watch or phone here"}
 
 
@@ -2230,7 +2230,7 @@ def why_missing(s, cv, trust, cd):
     elif downs:
         reason = "断开了"
     elif cv["phone"] < 0.3:
-        reason = "没传回来（手机没在跑余音）"
+        reason = "没传回来（手机没在跑听音Sound）"
     back = next((s0 for s0, e0 in cd["chunks"] if s0 >= y - 60_000), None)
     ok_back = back and back <= s["b"] + 3 * 3600_000 and y < s["b"]
     if LANG == "en":
@@ -3732,7 +3732,7 @@ create table if not exists insights(id integer primary key, gen integer, created
 db.commit()
 
 SPARK_HI, SPARK_LO = 0.75, 0.45
-FOCUS_DEFAULT = {"topics": [{"label": "余音产品", "on": True}, {"label": "内容选题", "on": True}, {"label": "生活思考", "on": True},
+FOCUS_DEFAULT = {"topics": [{"label": "听音Sound产品", "on": True}, {"label": "内容选题", "on": True}, {"label": "生活思考", "on": True},
                             {"label": "健康与体态", "on": False}, {"label": "独立开发", "on": False}],
                  "insight_cap": 3, "spark_ttl_h": 48, "filter_media": True, "today_focus_only": False, "default_xray": False}
 
@@ -3816,7 +3816,7 @@ def gap_reason(x, y, cv_phone=1.0):
     if downs:
         return "断开了"
     if cv_phone < 0.3:
-        return "手机没在跑余音"
+        return "手机没在跑听音Sound"
     return "没连上"
 
 
@@ -4401,7 +4401,7 @@ def cli(argv):
             q = qrcode.QRCode(border=1)
             q.add_data(link)
             q.print_ascii(invert=True)
-            print("Scan with the iPhone camera, then tap “Open in Yuyin”. / 用 iPhone 相机扫码，点「在余音中打开」。")
+            print("Scan with the iPhone camera, then tap “Open in 听音Sound”. / 用 iPhone 相机扫码，点「在听音Sound中打开」。")
         except ImportError:
             print("(pip install qrcode to show a QR code here / 装了 qrcode 就能在这里显示二维码)")
     elif cmd == "doctor":
@@ -4457,7 +4457,7 @@ def main():
                     web.post("/v1/sparks/rescue/{id}", post_spark_rescue), web.post("/v1/sparks/{id}", post_spark_update),
                     web.post("/v1/ask", post_ask), web.get("/v1/observability/today", get_observability),
                     web.get("/v1/prefs/focus", get_focus), web.put("/v1/prefs/focus", put_focus), web.get("/v1/marks", get_marks)])
-    log(f"余音服务 {VERSION} 启动：0.0.0.0:{PORT}，数据在 {DATA}，转写走 {ASR}（备用 {VOICE}）")
+    log(f"听音Sound服务 {VERSION} 启动：0.0.0.0:{PORT}，数据在 {DATA}，转写走 {ASR}（备用 {VOICE}）")
     web.run_app(app, host="0.0.0.0", port=PORT, print=None)
 
 

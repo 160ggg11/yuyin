@@ -1,6 +1,6 @@
 #!/bin/sh
-# 出简笔画图标（三种外观）→ Yuyin/Assets.xcassets/AppIcon.appiconset/
-here=$(cd "$(dirname "$0")" && pwd); out="$here/../../Yuyin/Assets.xcassets/AppIcon.appiconset"
+# 出简笔画图标（三种外观）→ TingyinSound/Assets.xcassets/AppIcon.appiconset/
+here=$(cd "$(dirname "$0")" && pwd); out="$here/../../TingyinSound/Assets.xcassets/AppIcon.appiconset"
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 rm -f "$out"/*.png; mkdir -p "$out"
 for v in light dark tinted; do

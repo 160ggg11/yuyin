@@ -14,7 +14,7 @@ Version **1.0.4-yy3** = Omi "Friend" firmware v1.0.4 (`BasedHardware/omi`, tag `
 
 | Pendant currently runs | How | Buttons? |
 |---|---|---|
-| Yuyin firmware | USB: `stty -f /dev/cu.usbmodemXXXX 1200`, wait 3 s, then `adafruit-nrfutil dfu serial --package prebuilt/yuyin-1.0.4-yy3.zip -p /dev/cu.usbmodemXXXX -b 115200 --singlebank` | no |
+| 听音Sound firmware | USB: `stty -f /dev/cu.usbmodemXXXX 1200`, wait 3 s, then `adafruit-nrfutil dfu serial --package prebuilt/yuyin-1.0.4-yy3.zip -p /dev/cu.usbmodemXXXX -b 115200 --singlebank` | no |
 | Stock Omi Friend 1.0.4 | Bluetooth: `python3 ../tools/ble_dfu.py prebuilt/yuyin-1.0.4-yy3.zip --name Friend` (2–3 min, needs `pip install bleak`). **Afterwards unplug USB / toggle power once**, or the new firmware won't start. | no |
 | Anything / nothing boots | Double-tap the reset button → a `XIAO-SENSE` drive appears → drag `prebuilt/yuyin-1.0.4-yy3.uf2` onto it | yes (case open) |
 

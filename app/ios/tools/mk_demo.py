@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成演示用的「一整天」：Yuyin/demo-day.json 和英文的 demo-day.en.json（App 带 -demo 启动时用，不连家里的服务）。
+"""生成演示用的「一整天」：TingyinSound/demo-day.json 和英文的 demo-day.en.json（App 带 -demo 启动时用，不连家里的服务）。
 
 地点、人名、对话都是编的。路线是苹果地图给的真实步行路线（demo-route.json，用 App 的 -route 开发参数取的），
 所以画在地图上是贴着街道走的。时间都写成「当天第几分钟」，App 里再换成当天的时刻。
@@ -170,6 +170,6 @@ km = sum(dist(track[i][1:], track[i + 1][1:]) for i in range(len(track) - 1)) / 
 for name, say, where in (("demo-day.json", lambda s: s, lambda n: n), ("demo-day.en.json", EN.__getitem__, PLACES_EN.__getitem__)):
     segs = [{"a": hm(ls[0][0]), "b": hm(end) + 0.6, "lines": [[hm(t) + (i % 3) * 0.2, say(s)] for i, (t, s) in enumerate(ls)]} for end, ls in talks]
     out = {"track": track, "hr": hr, "places": [[hm(t), where(n)] for t, n in places], "segs": segs, "recorded_min": 13 * 60 + 40}
-    p = os.path.join(HERE, "..", "Yuyin", name)
+    p = os.path.join(HERE, "..", "听音Sound", name)
     json.dump(out, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"{os.path.normpath(p)}：{len(track)} 个位置点，走了 {km:.1f} 公里，{len(hr)} 个心率点，{len(segs)} 段 {sum(len(s['lines']) for s in segs)} 句，{os.path.getsize(p) / 1024:.0f} KB")

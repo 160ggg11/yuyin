@@ -4,7 +4,7 @@ import WebKit
 
 /// 第一栏「设备」v5（用户 12-08 定稿，原型 design/v5-device）：一屏不滑，三层焦点——
 /// 穹顶柔光里全尺寸的 3D 吊坠（不缩小）→ 固定 159pt 的 Smart Stack（[今日 | 14天] 原地切换，› 进完整节律）→ 「标记这一刻」+「设备中心」两张卡。
-/// 上面：左边衬线 Yuyin，右边毛玻璃状态胶囊；续航是带刻度的细尺。原来的「吊坠控制」四格收进设备中心（暂停 / 立即同步在它顶上）。
+/// 上面：左边衬线 听音Sound，右边毛玻璃状态胶囊；续航是带刻度的细尺。原来的「吊坠控制」四格收进设备中心（暂停 / 立即同步在它顶上）。
 struct HomeView: View {
     @EnvironmentObject var app: AppModel
     @EnvironmentObject var pendant: Pendant
@@ -116,7 +116,7 @@ struct HomeView: View {
         switch pendant.link {
         case .scanning, .connecting: return Range(big: String(localized: "正在连接…"), bar: Double(pendant.lastBattery ?? 0) / 100, barColor: grey, line: last, dot: .yellow, state: String(localized: "在找吊坠"))
         case .bluetoothOff: return Range(big: String(localized: "蓝牙关着"), line: String(localized: "打开手机蓝牙后自动连上"), dot: Color(red: 1, green: 0.42, blue: 0.35), state: String(localized: "蓝牙关着"))
-        case .denied: return Range(big: String(localized: "没有蓝牙权限"), line: String(localized: "去 iPhone 设置 → 余音 → 蓝牙"), dot: Color(red: 1, green: 0.42, blue: 0.35), state: String(localized: "没权限"))
+        case .denied: return Range(big: String(localized: "没有蓝牙权限"), line: String(localized: "去 iPhone 设置 → 听音Sound → 蓝牙"), dot: Color(red: 1, green: 0.42, blue: 0.35), state: String(localized: "没权限"))
         case .unsupported: return Range(big: String(localized: "没有蓝牙"), line: String(localized: "这台设备连不了吊坠"), state: String(localized: "不支持"))
         default: return Range(big: String(localized: "没连上"), bar: Double(pendant.lastBattery ?? 0) / 100, barColor: grey,
                               line: last + (pendant.lastSeen.map { " · " + String(localized: "\(Self.ago($0))断开") } ?? ""), dot: Color(red: 1, green: 0.42, blue: 0.35), state: String(localized: "已断开"))
@@ -128,7 +128,7 @@ struct HomeView: View {
         let bad = r.dot == Color(red: 1, green: 0.42, blue: 0.35) || r.dot == .red
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .center) {
-                Text("Yuyin").font(.custom("Georgia", size: 31)).tracking(0.6).shadow(color: Color(red: 0.06, green: 0.07, blue: 0.15).opacity(0.25), radius: 7, y: 2)
+                Text("听音Sound").font(.custom("Georgia", size: 31)).lineLimit(1).minimumScaleFactor(0.7).tracking(0.6).shadow(color: Color(red: 0.06, green: 0.07, blue: 0.15).opacity(0.25), radius: 7, y: 2)
                 Spacer()
                 Button { sheet = .link } label: {
                     HStack(spacing: 6) {
@@ -363,7 +363,7 @@ struct RouteCard: View {
 
 /// 首页的字号表：只用这几种，别再在首页里写别的字号。
 enum T {
-    static let brand = Font.custom("Georgia-Italic", size: 34)                       // 左上角 Yuyin
+    static let brand = Font.custom("Georgia-Italic", size: 34)                       // 左上角 听音Sound
     static let meta = Font.system(size: 14)                                         // 上面那行状态
     static let cardTitle = Font.system(size: 17, weight: .semibold)                 // 卡片标题
     static let value = Font.system(size: 17, weight: .semibold).monospacedDigit()   // 大数字

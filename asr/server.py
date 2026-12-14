@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""asr: local speech service for Yuyin (default 127.0.0.1:4411). Everything runs on your machine via sherpa-onnx.
-asr：余音的本地转写服务（默认 127.0.0.1:4411），全部在本机跑。
+"""asr: local speech service for 听音Sound (default 127.0.0.1:4411). Everything runs on your machine via sherpa-onnx.
+asr：听音Sound的本地转写服务（默认 127.0.0.1:4411），全部在本机跑。
 
 Qwen3-ASR 0.6B int8（sherpa-onnx，CPU 4 线程，max_new_tokens=512）
 + 输出守卫（去掉不该出现的文字、压掉复读、繁体转简体）。
@@ -30,7 +30,7 @@ from aiohttp import web
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for _line in (open(os.path.join(HERE, "..", "server", ".env"), encoding="utf-8") if os.path.exists(os.path.join(HERE, "..", "server", ".env")) else []):
-    _line = _line.strip()                                       # 和余音服务共用 server/.env（真的环境变量优先）
+    _line = _line.strip()                                       # 和听音Sound服务共用 server/.env（真的环境变量优先）
     if _line and not _line.startswith("#") and "=" in _line:
         os.environ.setdefault(_line.split("=", 1)[0].strip(), _line.split("=", 1)[1].strip().strip('"').strip("'"))
 M = os.path.expanduser(os.environ.get("ASR_MODELS") or os.environ.get("YUYIN_MODELS") or os.path.join(HERE, "..", "models"))

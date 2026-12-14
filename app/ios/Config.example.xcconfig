@@ -7,5 +7,5 @@ YUYIN_BUNDLE_ID = com.example.yuyin
 // You can leave these empty and pair by scanning the QR code that `server/yuyin pair` prints.
 YUYIN_URL =
 YUYIN_TOKEN =
-// HealthKit (heart rate, sleep). Use Yuyin/Yuyin-NoHealth.entitlements if your Apple ID cannot sign HealthKit.
-YUYIN_ENTITLEMENTS = Yuyin/Yuyin.entitlements
+// HealthKit (heart rate, sleep). Use TingyinSound/TingyinSound-NoHealth.entitlements if your Apple ID cannot sign HealthKit.
+YUYIN_ENTITLEMENTS = TingyinSound/TingyinSound.entitlements

@@ -7,13 +7,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuyin"
+            "value": "听音Sound"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "余音"
+            "value": "听音Sound"
           }
         }
       }

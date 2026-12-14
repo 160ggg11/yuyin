@@ -1,17 +1,10 @@
-# Yuyin 余音
+# 听音Sound
 
 **A self-hosted AI memory pendant. Your voice never leaves your home.**
 
 [中文说明](README.zh-CN.md)
 
-<p align="center">
-  <img src="docs/media/demo-en.gif" width="240" alt="Yuyin on iPhone: the Device, Today, Summary and Settings tabs">
-  <img src="docs/media/en-today.jpg" width="240" alt="Today: a narrative timeline with a real quote, what went well and what could improve">
-  <img src="docs/media/en-summary.jpg" width="240" alt="Summary: up to three insights, and sparks that expire unless saved">
-</p>
-<p align="center"><sub>The app's built-in demo day. People and events are made up; nothing here is a real recording.</sub></p>
-
-Yuyin turns a small open-hardware pendant into an all-day personal recorder: it listens, your iPhone relays the audio to **your own computer**, which transcribes it locally, tells you who was speaking, and (optionally) asks an AI to turn the day into a short narrative — what you did, where the stress was, what went well, and the ideas you said out loud.
+听音Sound turns a small open-hardware pendant into an all-day personal recorder: it listens, your iPhone relays the audio to **your own computer**, which transcribes it locally, tells you who was speaking, and (optionally) asks an AI to turn the day into a short narrative — what you did, where the stress was, what went well, and the ideas you said out loud.
 
 - **Local first.** Speech-to-text, speaker recognition and sound classification run on your Mac/Linux box (Qwen3-ASR + SenseVoice via [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)). No cloud account.
 - **AI is optional and yours to choose.** None, your own Claude API key, the Claude Code app you're logged into, or any OpenAI-compatible endpoint (including a local Ollama model).
@@ -38,7 +31,7 @@ You need: a Mac (Apple Silicon recommended) or a Linux box that stays on, an iPh
 **1. Home server** (one command, ~10 minutes, downloads ~1.3 GB of models once)
 
 ```sh
-git clone https://github.com/leemingynng-create/yuyin && cd yuyin
+git clone https://github.com/160ggg11/yuyin && cd yuyin
 ./setup.sh
 ```
 
@@ -52,7 +45,7 @@ It asks a few questions (language, where to store data, whether to use AI), inst
 cd app/ios && ./configure.sh     # finds your Apple team, writes a private config, opens Xcode
 ```
 
-Pick your iPhone in Xcode, press ▶. Then scan the QR code from step 1 with the iPhone camera → "Open in Yuyin". Done.
+Pick your iPhone in Xcode, press ▶. Then scan the QR code from step 1 with the iPhone camera → "Open in 听音Sound". Done.
 
 **3. Pendant** — buy or build an Omi DevKit 1 (Seeed XIAO nRF52840 Sense + small LiPo + case), then flash `firmware/prebuilt/yuyin-1.0.4-yy3.uf2`. See [hardware/](hardware/README.md) and [firmware/](firmware/README.md). Open the app, it finds the pendant, iOS asks to pair once.
 
@@ -81,7 +74,7 @@ The phone keeps recording and uploads when it can reach the server. To upload fr
 - Audio, transcripts, location and heart rate live in your data folder (default `~/yuyin-data`, `chmod 700`). Raw audio is deleted after 30 days by default (Settings → Retention).
 - Every API call needs a per-phone token (issued by one-time pairing codes, revocable). The dashboard password is stored as a salted scrypt hash.
 - Secrets live only in git-ignored files: `server/.env`, `app/ios/Config.xcconfig`, your data folder.
-- **Recording people may require their consent where you live.** Use Yuyin responsibly; it is built for remembering your own day.
+- **Recording people may require their consent where you live.** Use 听音Sound responsibly; it is built for remembering your own day.
 
 See [SECURITY.md](SECURITY.md) to report a vulnerability.
 

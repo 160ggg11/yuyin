@@ -134,7 +134,7 @@ struct SourcesView: View {
                     }
                 }
             }
-            Section {} footer: { Text("Apple Watch 的数据来自苹果健康，第一次会让你授权一次；在 iPhone 的「健康 → 共享 → App → 余音」可以逐项改。日历连标题一起传。") }
+            Section {} footer: { Text("Apple Watch 的数据来自苹果健康，第一次会让你授权一次；在 iPhone 的「健康 → 共享 → App → 听音Sound」可以逐项改。日历连标题一起传。") }
         }
         .id(tick)
         .navigationTitle("数据来源").navigationBarTitleDisplayMode(.inline)
@@ -230,7 +230,7 @@ struct PushView: View {
             if denied {
                 Section {
                     Button { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } } label: {
-                        Label("iPhone 设置里关了余音的通知，点这里去打开", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                        Label("iPhone 设置里关了听音Sound的通知，点这里去打开", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                     }
                 }
             }
@@ -297,13 +297,13 @@ struct LanguageView: View {
                         HStack { Text(verbatim: AppLanguage.name(c)).foregroundStyle(Color.primary); Spacer(); if choice == c { Image(systemName: "checkmark").fontWeight(.semibold) } }
                     }
                 }
-            } footer: { Text("换了之后要重新打开余音才生效。日期和星期跟着界面语言走；家里的电脑写的内容（转写、总结）不变。") }
+            } footer: { Text("换了之后要重新打开听音Sound才生效。日期和星期跟着界面语言走；家里的电脑写的内容（转写、总结）不变。") }
         }
         .navigationTitle("语言").navigationBarTitleDisplayMode(.inline)
-        .alert("重新打开余音后生效", isPresented: $ask) {
+        .alert("重新打开听音Sound后生效", isPresented: $ask) {
             Button("现在关掉") { AppLanguage.closeToApply() }
             Button("稍后", role: .cancel) {}
-        } message: { Text("现在关掉余音，再点开一次。关着的时候不录。") }
+        } message: { Text("现在关掉听音Sound，再点开一次。关着的时候不录。") }
     }
 }
 

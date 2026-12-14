@@ -1,6 +1,6 @@
 # Third-party components
 
-Yuyin's own code is MIT-licensed (see LICENSE). It builds on, bundles or downloads the following; each keeps its own license — check the linked source before redistributing.
+听音Sound's own code is MIT-licensed (see LICENSE). It builds on, bundles or downloads the following; each keeps its own license — check the linked source before redistributing.
 
 | Component | Where | Source | License |
 |---|---|---|---|

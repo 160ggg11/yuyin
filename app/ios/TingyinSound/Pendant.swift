@@ -11,15 +11,15 @@ final class Pendant: NSObject, ObservableObject {
     static let audioData = CBUUID(string: "19B10001-E8F2-537E-4F6C-D104768A1214")
     static let batteryService = CBUUID(string: "180F")
     static let batteryLevel = CBUUID(string: "2A19")
-    /// 余音固件（1.0.5-yy 起）：加密 + 一个吊坠只认一台手机；控制特征写 0x01 = 解绑
+    /// 听音Sound固件（1.0.5-yy 起）：加密 + 一个吊坠只认一台手机；控制特征写 0x01 = 解绑
     static let ctrlService = CBUUID(string: "5975796E-0000-4000-8000-000000000000")
     static let ctrlChar = CBUUID(string: "5975796E-0001-4000-8000-000000000000")
     static let disService = CBUUID(string: "180A")
     static let fwRevision = CBUUID(string: "2A26")
 
-    /// 附近扫到的吊坠（还没绑定时给用户挑）。owned = 已经绑定了某台手机；secure = 余音固件（加密），false = 旧的 Friend 固件
+    /// 附近扫到的吊坠（还没绑定时给用户挑）。owned = 已经绑定了某台手机；secure = 听音Sound固件（加密），false = 旧的 Friend 固件
     struct Nearby: Identifiable, Equatable { let id: UUID; var name: String; var rssi: Int; var owned: Bool; var secure: Bool }
-    /// 余音固件广播里的厂商数据：FF FF 59 [版本<<4 | 已绑定] [地址后 3 字节]
+    /// 听音Sound固件广播里的厂商数据：FF FF 59 [版本<<4 | 已绑定] [地址后 3 字节]
     static func parseAdv(_ d: Data?) -> (owned: Bool, tail: String)? {
         guard let d, d.count >= 4, d[d.startIndex] == 0xFF, d[d.startIndex + 1] == 0xFF, d[d.startIndex + 2] == 0x59 else { return nil }
         let b = [UInt8](d)
@@ -44,7 +44,7 @@ final class Pendant: NSObject, ObservableObject {
     @Published var boundID: UUID? = UserDefaults.standard.string(forKey: "pendantID").flatMap(UUID.init)
     @Published var nearby: [Nearby] = []
     @Published var fw: String?
-    @Published var secure: Bool?               // 连着的这个是不是余音加密固件
+    @Published var secure: Bool?               // 连着的这个是不是听音Sound加密固件
     @Published var problem: String?            // 配对出问题时给用户的一句话
     /// 0.11：上次连着是什么时候、那时电量多少（断开后设备页照样能说「上次 62% · 12 分钟前断开」）。存在手机里，重开 App 也在。
     @Published var lastSeen: Date? = UserDefaults.standard.object(forKey: "pendantSeen") as? Date
@@ -164,7 +164,7 @@ final class Pendant: NSObject, ObservableObject {
         boundID = id
     }
 
-    /// 用户在「附近的吊坠」里点了一个：记住它并连上。第一次连余音固件时 iPhone 会弹「蓝牙配对请求」，点「配对」
+    /// 用户在「附近的吊坠」里点了一个：记住它并连上。第一次连听音Sound固件时 iPhone 会弹「蓝牙配对请求」，点「配对」
     func bind(_ id: UUID) {
         want = true
         q.async {
@@ -222,7 +222,7 @@ extension Pendant: CBCentralManagerDelegate {
 
     func centralManager(_ c: CBCentralManager, didDiscover p: CBPeripheral, advertisementData: [String: Any], rssi: NSNumber) {
         let adv = Self.parseAdv(advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data)
-        let nm = advertisementData[CBAdvertisementDataLocalNameKey] as? String ?? p.name ?? (adv.map { "Yuyin-" + $0.tail.suffix(4) } ?? "Friend")
+        let nm = advertisementData[CBAdvertisementDataLocalNameKey] as? String ?? p.name ?? (adv.map { "听音Sound-" + $0.tail.suffix(4) } ?? "Friend")
         if let id = boundID, p.identifier == id {          // 绑定的那个出现了（retrieve 没拿到时走这里）
             log("扫到绑定的吊坠 \(nm)")
             c.stopScan()
@@ -357,7 +357,7 @@ extension Pendant: CBPeripheralDelegate {
         log("订阅 \(ch.uuid.uuidString) = \(ch.isNotifying) err=\(error?.localizedDescription ?? "无")")
         if ch.uuid == Self.audioData {
             if let e = error as? CBATTError, e.code == .insufficientEncryption || e.code == .insufficientAuthentication {
-                DispatchQueue.main.async { self.problem = String(localized: "\(p.name ?? String(localized: "这个吊坠")) 没配上对：可能是没点「配对」，或者它已经绑定了别的手机（要先在那台手机的余音里解除绑定）。") }
+                DispatchQueue.main.async { self.problem = String(localized: "\(p.name ?? String(localized: "这个吊坠")) 没配上对：可能是没点「配对」，或者它已经绑定了别的手机（要先在那台手机的听音Sound里解除绑定）。") }
             } else if error == nil, ch.isNotifying {
                 DispatchQueue.main.async { self.problem = nil }
             }

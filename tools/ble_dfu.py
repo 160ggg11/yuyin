@@ -2,7 +2,7 @@
 """通过蓝牙给吊坠刷固件（不用按复位键，装了壳也能刷）。
 
 吊坠里的 Adafruit / Seeed bootloader 支持 Nordic 老式 BLE DFU（SDK 11）。步骤：
-  1. 连上正在跑的固件（Omi Friend 或余音），往 DFU 控制点写 0x06 → 吊坠重启进蓝牙刷机模式
+  1. 连上正在跑的固件（Omi Friend 或听音Sound），往 DFU 控制点写 0x06 → 吊坠重启进蓝牙刷机模式
   2. 连上 bootloader，按 START → INIT → 发数据 → VALIDATE → ACTIVATE 刷进去
 
 用法：
@@ -11,7 +11,7 @@
   ble_dfu.py pkg.zip --already-in-dfu        # 吊坠已经在刷机模式（上次刷到一半断了）
 
 刷到一半断了不会变砖：bootloader 会一直留在刷机模式，再跑一次加 --already-in-dfu 即可。
-注意：余音固件的 DFU 控制点要加密，得先和这台 Mac 配对过（或者用 USB 1200 波特率那条路）。
+注意：听音Sound固件的 DFU 控制点要加密，得先和这台 Mac 配对过（或者用 USB 1200 波特率那条路）。
 """
 import argparse, asyncio, json, struct, sys, time, zipfile
 

@@ -1,5 +1,5 @@
 /*
- * Yuyin (余音) additions to the Omi DevKit 1 firmware:
+ * 听音Sound additions to the Omi DevKit 1 firmware:
  *
  *  1. Encryption + owner binding
  *     - LE Secure Connections only, bonding on. All Omi GATT characteristics
@@ -90,7 +90,7 @@ static bool has_owner(void)
 
 /* ---------- advertising ---------- */
 
-static char dev_name[CONFIG_BT_DEVICE_NAME_MAX + 1] = "Yuyin";
+static char dev_name[CONFIG_BT_DEVICE_NAME_MAX + 1] = "听音Sound";
 static uint8_t addr_tail[3];
 static uint8_t mfg[2 + 5];
 

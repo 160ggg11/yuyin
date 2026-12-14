@@ -315,12 +315,12 @@
         }
       }
     },
-    "%@ 没配上对：可能是没点「配对」，或者它已经绑定了别的手机（要先在那台手机的余音里解除绑定）。": {
+    "%@ 没配上对：可能是没点「配对」，或者它已经绑定了别的手机（要先在那台手机的听音Sound里解除绑定）。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ didn't pair: \"Pair\" may not have been tapped, or it's bound to another phone (unpair it in Yuyin on that phone first)."
+            "value": "%@ didn't pair: \"Pair\" may not have been tapped, or it's bound to another phone (unpair it in 听音Sound on that phone first)."
           }
         }
       }
@@ -1307,12 +1307,12 @@
         }
       }
     },
-    "Apple Watch 的数据来自苹果健康，第一次会让你授权一次；在 iPhone 的「健康 → 共享 → App → 余音」可以逐项改。日历连标题一起传。": {
+    "Apple Watch 的数据来自苹果健康，第一次会让你授权一次；在 iPhone 的「健康 → 共享 → App → 听音Sound」可以逐项改。日历连标题一起传。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Watch data comes from Apple Health, which asks for permission once. Change each item in Health → Sharing → Apps → Yuyin. Calendar events are sent with their titles."
+            "value": "Apple Watch data comes from Apple Health, which asks for permission once. Change each item in Health → Sharing → Apps → 听音Sound. Calendar events are sent with their titles."
           }
         }
       }
@@ -1413,16 +1413,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi name"
-          }
-        }
-      }
-    },
-    "Yuyin": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yuyin"
           }
         }
       }
@@ -1535,12 +1525,12 @@
         }
       }
     },
-    "iPhone 设置里关了余音的通知，点这里去打开": {
+    "iPhone 设置里关了听音Sound的通知，点这里去打开": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuyin notifications are off in iPhone Settings. Tap to turn them on"
+            "value": "听音Sound notifications are off in iPhone Settings. Tap to turn them on"
           }
         }
       }
@@ -2567,37 +2557,37 @@
         }
       }
     },
-    "余音": {
+    "听音Sound": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuyin"
+            "value": "听音Sound"
           }
         }
       }
     },
-    "余音 DevKit 1": {
+    "听音Sound DevKit 1": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuyin DevKit 1"
+            "value": "听音Sound DevKit 1"
           }
         }
       }
     },
-    "余音 Watch": {
+    "听音Sound Watch": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuyin Watch"
+            "value": "听音Sound Watch"
           }
         }
       }
     },
-    "余音全链路正常": {
+    "听音Sound全链路正常": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -2607,12 +2597,12 @@
         }
       }
     },
-    "余音的通知是通的": {
+    "听音Sound的通知是通的": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuyin notifications work"
+            "value": "听音Sound notifications work"
           }
         }
       }
@@ -3399,12 +3389,12 @@
         }
       }
     },
-    "去 iPhone 设置 → 余音 → 蓝牙": {
+    "去 iPhone 设置 → 听音Sound → 蓝牙": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Go to iPhone Settings → Yuyin → Bluetooth"
+            "value": "Go to iPhone Settings → 听音Sound → Bluetooth"
           }
         }
       }
@@ -5713,12 +5703,12 @@
         }
       }
     },
-    "换了之后要重新打开余音才生效。日期和星期跟着界面语言走；家里的电脑写的内容（转写、总结）不变。": {
+    "换了之后要重新打开听音Sound才生效。日期和星期跟着界面语言走；家里的电脑写的内容（转写、总结）不变。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reopen Yuyin for the change to take effect. Dates follow the interface language; what your home computer writes (transcripts, summaries) stays as it is."
+            "value": "Reopen 听音Sound for the change to take effect. Dates follow the interface language; what your home computer writes (transcripts, summaries) stays as it is."
           }
         }
       }
@@ -6762,7 +6752,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yuyin has no Bluetooth access."
+            "value": "听音Sound has no Bluetooth access."
           }
         }
       }
@@ -7139,12 +7129,12 @@
         }
       }
     },
-    "现在关掉余音，再点开一次。关着的时候不录。": {
+    "现在关掉听音Sound，再点开一次。关着的时候不录。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Close Yuyin now, then open it again. It does not record while it is closed."
+            "value": "Close 听音Sound now, then open it again. It does not record while it is closed."
           }
         }
       }
@@ -8137,12 +8127,12 @@
         }
       }
     },
-    "语言换好了，点这里重新打开余音。": {
+    "语言换好了，点这里重新打开听音Sound。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Language changed. Tap here to reopen Yuyin."
+            "value": "Language changed. Tap here to reopen 听音Sound."
           }
         }
       }
@@ -8858,7 +8848,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The pendant, watch and phone have no data for this stretch, so Yuyin won't guess. Fill it in, and next time there's no data at this place and time it will guess from your answer."
+            "value": "The pendant, watch and phone have no data for this stretch, so 听音Sound won't guess. Fill it in, and next time there's no data at this place and time it will guess from your answer."
           }
         }
       }
@@ -9315,12 +9305,12 @@
         }
       }
     },
-    "重新打开余音后生效": {
+    "重新打开听音Sound后生效": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reopen Yuyin to apply"
+            "value": "Reopen 听音Sound to apply"
           }
         }
       }

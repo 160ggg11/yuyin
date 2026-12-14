@@ -1,6 +1,6 @@
 #!/bin/sh
-# 出 App 图标：Chrome 无头渲染 icon.html → Yuyin/Assets.xcassets/AppIcon.appiconset/icon-1024.png（不透明）
-here=$(cd "$(dirname "$0")" && pwd); out="$here/../../Yuyin/Assets.xcassets/AppIcon.appiconset"
+# 出 App 图标：Chrome 无头渲染 icon.html → TingyinSound/Assets.xcassets/AppIcon.appiconset/icon-1024.png（不透明）
+here=$(cd "$(dirname "$0")" && pwd); out="$here/../../TingyinSound/Assets.xcassets/AppIcon.appiconset"
 mkdir -p "$out"
 # 无头 Chrome 偶尔整只画成一块白（没有明暗）：那种图压缩后只有 60–75 KB，正常的约 165 KB。多试几次，留细节最多的一张。
 best=0
