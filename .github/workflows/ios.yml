@@ -21,6 +21,21 @@ jobs:
         run: |
           command -v xcodegen || brew install xcodegen
           sed -e 's/com.example.yuyin/com.user160ggg11.yuyin/' -e 's/Yuyin.entitlements/Yuyin-NoHealth.entitlements/' Config.example.xcconfig > Config.xcconfig
+          # Split a long SwiftUI expression for Swift type checking in this checkout only.
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("Yuyin/TodayView.swift")
+          src = path.read_text()
+          for line in src.splitlines():
+              if 'Text(String(localized: "[依据]' in line and 's.stress.map' in line:
+                  parts = line.strip()[5:-1].split(" + ")
+                  assert len(parts) == 4
+                  start = src.rindex("        return VStack", 0, src.index(line))
+                  values = "".join(f"        let basis{i}: String = {v}\n" for i,v in enumerate(parts))
+                  src = src[:start] + values + src[start:].replace(line, "            Text(basis0 + basis1 + basis2 + basis3)", 1)
+                  path.write_text(src)
+                  break
+          PY
           xcodegen generate
       - name: Compile for physical iPhone
         run: |
